@@ -168,6 +168,14 @@ Breaking changes
   Remove the flag where it was used; its bit (``0x4``) is ignored in
   ``hpx.default_scheduler_mode``.
 
+- ``hpx::function`` and ``hpx::move_only_function`` now move a target that is
+  stored in their small buffer with its move constructor and destroy the
+  moved-from target (:hpx-pr:`9057`). So the destructor of a moved-from target
+  can run when a function object is moved, also outside of an |hpx| thread. A
+  thread function that suspends in its destructor needs a move constructor
+  that marks its source as moved from, and must not suspend in the destructor
+  of a moved-from object.
+
 - The execution-policy overloads of ``hpx::ranges::all_of``, ``any_of``,
   ``none_of``, ``count``, ``count_if``, ``contains``, ``equal``,
   ``starts_with``, ``ends_with``, ``contains_subrange``, ``is_partitioned``,
